@@ -181,7 +181,7 @@ html{scroll-behavior:auto}
 
 /* logo: kropka nad i w kolorze rdzy (bezkropkowe ı + kropka z CSS) */
 header .logo .i{position:relative;display:inline-block}
-header .logo .i::after{content:"";position:absolute;left:.13em;top:.058em;width:.207em;height:.207em;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+header .logo .i::after{content:"";position:absolute;left:.13em;top:.122em;width:.143em;height:.143em;border-radius:0;background:var(--accent);transform:translateX(-50%)}
 
 /* telefon: menu w jednej linii (nagłówek jest przyklejony, więc nie może zajmować pół ekranu) */
 @media(max-width:600px){
