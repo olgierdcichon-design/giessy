@@ -1,8 +1,9 @@
 name: Deploy to Cyber_Folks
 
-# Po każdym wypchnięciu na main wgrywa zawartość repozytorium na hosting przez FTP.
+# Po każdym wypchnięciu na main wgrywa zawartość repozytorium na hosting przez szyfrowane FTPS (lftp).
 # Wymaga sekretów (Settings > Secrets and variables > Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_KATALOG.
 # Bez nich zadanie się pomija, więc samo wypychanie kodu działa od razu.
+# lftp zamiast FTP-Deploy-Action: ta akcja kończyła się błędem "ECONNRESET (data socket)" na serwerze Cyber_Folks.
 
 on:
   push:
@@ -26,18 +27,20 @@ jobs:
         if: env.FTP_SERVER != ''
         uses: actions/checkout@v4
 
-      - name: Upload via FTP
+      - name: Install lftp
         if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps   # szyfrowane (TLS); zwykłe "ftp" wysyłałoby hasło otwartym tekstem
-          port: 21
-          server-dir: ${{ secrets.FTP_KATALOG }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
+        run: sudo apt-get install -y -qq lftp
+
+      - name: Upload via FTPS
+        if: env.FTP_SERVER != ''
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          K: ${{ secrets.FTP_KATALOG }}
+        run: |
+          U=$(printf '%s' "$U" | tr -d '[:space:]')
+          S=$(printf '%s' "$S" | tr -d '[:space:]')
+          K=$(printf '%s' "$K" | tr -d '[:space:]')
+          export LFTP_PASSWORD=$(printf '%s' "$P" | tr -d '\r\n')
+          lftp --env-password -u "$U" "$S" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K; bye"
