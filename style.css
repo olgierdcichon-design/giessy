@@ -183,6 +183,15 @@ dialog#zglos-okno::backdrop{background:rgba(17,17,17,.55)}
 header .logo .i{position:relative;display:inline-block}
 header .logo .i::after{content:"";position:absolute;left:.13em;top:.14em;width:.15em;height:.15em;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
 
+/* telefon: menu w jednej linii (nagłówek jest przyklejony, więc nie może zajmować pół ekranu) */
+@media(max-width:600px){
+  header nav{flex-wrap:nowrap;gap:2.6vw;font-size:max(11px,min(3.3vw,.8rem));overflow-x:auto;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{white-space:nowrap}
+  header .logo{font-size:1.8rem}
+}
+@media(max-width:360px){header nav{gap:2vw;font-size:max(10px,3.1vw)}}
+
 /* artykuł: szerszy i większy tekst na komputerze (ok. 80 znaków w linii) */
 @media(min-width:900px){
   .article:not(.page){max-width:38em;font-size:1.3rem;line-height:1.65}
