@@ -243,3 +243,20 @@ footer a{display:inline-block;padding:7px 0}
   .article.page .btn{padding:16px 30px}
   footer{padding-top:56px}
 }
+
+/* formularz na stronie „Zgłoś projekt” (bez okna) */
+section.zglos-form{margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--ink);max-width:34em}
+section.zglos-form form{padding:0}
+section.zglos-form h2{margin-top:0}
+
+/* menu nie skacze między stronami krótkimi i długimi (stała rezerwa na pasek przewijania) */
+html{scrollbar-gutter:stable}
+
+/* ikony Instagram i Facebook: nagłówek (od 800 px) i stopka (zawsze); cel dotyku 40x40 */
+.hdr-r{display:flex;align-items:center;gap:12px}
+.soc{display:inline-flex;gap:2px}
+.soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--ink);text-decoration:none}
+.soc a:hover{color:var(--accent)}
+.hdr-r .soc{display:none}
+@media(min-width:800px){.hdr-r .soc{display:inline-flex}}
+.foot-soc{margin:0 0 10px -10px}
