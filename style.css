@@ -260,3 +260,13 @@ html{scrollbar-gutter:stable}
 .hdr-r .soc{display:none}
 @media(min-width:800px){.hdr-r .soc{display:inline-flex}}
 .foot-soc{margin:0 0 10px -10px}
+
+/* menu spójne w PL i EN: bez zawijania nagłówka w 801-1000 px (ikony social tylko od 1000 px), na telefonie angielskie menu mieści się w jednej linii */
+@media(min-width:801px) and (max-width:1099px){
+  header .wrap{gap:14px}
+  header nav{gap:14px;font-size:.85rem;white-space:nowrap}
+  header nav a{white-space:nowrap}
+  .hdr-r .soc{display:none}
+}
+@media(min-width:1100px){header nav a{white-space:nowrap}}
+@media(max-width:600px){header nav{gap:2.2vw;font-size:max(10.5px,min(3vw,.8rem))}}
