@@ -232,3 +232,14 @@ header .logo .i::after{content:"";position:absolute;left:.13em;top:.14em;width:.
 footer{font-size:.9rem}
 footer a{display:inline-block;padding:7px 0}
 .lang a{font-size:.875rem;padding:9px 12px}
+
+/* laptop i większe: jedna lewa oś (logo = treść = stopka), szerszy układ, więcej oddechu */
+@media(min-width:1000px){
+  .wrap{max-width:1320px;padding:0 48px}
+  .article.page{margin-left:0;max-width:46em;font-size:1.125rem;line-height:1.7;padding-top:24px}
+  .article.page h1{font-size:clamp(2.6rem,3.6vw,3.6rem);margin:.4em 0 .5em}
+  .article.page h2{font-size:1.5rem;margin:2em 0 .5em}
+  .article.page p{margin-bottom:1.1em}
+  .article.page .btn{padding:16px 30px}
+  footer{padding-top:56px}
+}
