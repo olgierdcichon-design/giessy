@@ -279,3 +279,14 @@ html{scrollbar-gutter:stable}
   header nav a{padding:12px 0}
   .lang a{font-size:.95rem}
 }
+
+/* telefon: menu czytelne (14 px, zawija sie do 2 linii), naglowek nie przyklejony; pola formularza 16 px (bez przyblizania na iPhone) i wieksze cele dotyku */
+@media(max-width:600px){
+  header{position:static}
+  header nav{flex-wrap:wrap;overflow-x:visible;gap:2px 18px;font-size:.9rem}
+  header nav a{padding:8px 0}
+}
+@media(max-width:360px){header nav{gap:2px 14px;font-size:.875rem}}
+.article.page input,.article.page textarea,.article.page select,#zglos-okno input,#zglos-okno textarea{font-size:1rem}
+#zglos-okno label.check,.article.page label.check{padding:6px 0;min-height:36px}
+input[type=checkbox]{width:28px;height:28px}
