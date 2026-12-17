@@ -169,7 +169,7 @@ dialog#zglos-okno::backdrop{background:rgba(17,17,17,.55)}
 .photo:hover img{transform:scale(1.03)}
 @media(max-width:800px){.agenda{grid-template-columns:minmax(0,1fr)}.agenda a{grid-template-columns:96px 1fr}}
 @media(prefers-reduced-motion:reduce){.photo img{transition:none}.photo:hover img{transform:none}html{scroll-behavior:auto}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-behavior:auto}
 #przedmioty .grid .card:nth-child(n+7){display:none}
 
 /* v2: rytm działu Architektura i wnętrza + podpisy autorów */
