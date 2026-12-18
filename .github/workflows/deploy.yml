@@ -3,6 +3,8 @@ name: Deploy to Cyber_Folks
 # Po każdym wypchnięciu na main wgrywa zawartość repozytorium na hosting przez szyfrowane FTPS (lftp).
 # Wymaga sekretów (Settings > Secrets and variables > Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_KATALOG.
 # Bez nich zadanie się pomija, więc samo wypychanie kodu działa od razu.
+# Usuwanie: foldery pl, en i img są lustrzane (--delete), więc zdjęty tekst znika z serwera. Pliki w katalogu głównym serwera
+# (np. konfiguracja poza repozytorium) nie są usuwane.
 # lftp zamiast FTP-Deploy-Action: ta akcja kończyła się błędem "ECONNRESET (data socket)" na serwerze Cyber_Folks.
 
 on:
@@ -43,4 +45,4 @@ jobs:
           S=$(printf '%s' "$S" | tr -d '[:space:]')
           K=$(printf '%s' "$K" | tr -d '[:space:]')
           export LFTP_PASSWORD=$(printf '%s' "$P" | tr -d '\r\n')
-          lftp --env-password -u "$U" "$S" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K; bye"
+          lftp --env-password -u "$U" "$S" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K; mirror -R --delete --verbose pl $K/pl; mirror -R --delete --verbose en $K/en; mirror -R --delete --verbose img $K/img; bye"
