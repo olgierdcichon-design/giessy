@@ -1,1 +1,4 @@
 ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.giessy\.com$ [NC]
+RewriteRule ^ https://giessy.com%{REQUEST_URI} [R=301,L]
