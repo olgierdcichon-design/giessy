@@ -379,20 +379,24 @@ main .wrap:has(>.glowne)>.article{max-width:none;width:100%}
 .galeria.wpis:has(>:nth-child(4n):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 .galeria.wpis:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.galeria.wpis:has(>:nth-child(3):last-child) .duze{grid-column:auto}
 /* rząd 2-3 zdjęć: równa wysokość, pełna szerokość */
+@media(min-width:801px){.galeria.wpis.rowne:has(>:nth-child(4)){display:flex;gap:16px;align-items:flex-start}.galeria.wpis.rowne:has(>:nth-child(4)) figure{display:block;flex:var(--r) 1 0;min-width:0}}
 @media(min-width:801px){.galeria.wpis:not(:has(>:nth-child(4))):has(>:nth-child(2)){display:flex;gap:16px;align-items:flex-start}.galeria.wpis:not(:has(>:nth-child(4))):has(>:nth-child(2)) figure{display:block;flex:var(--r) 1 0;min-width:0}}
 .galeria.wpis .duze img{max-height:560px}
 @media(max-width:800px){.galeria.wpis:has(>:nth-child(2)){display:flex;flex-wrap:wrap;gap:0 12px;align-items:flex-start}.galeria.wpis:has(>:nth-child(2)) figure{display:block;flex:0 0 calc((100% - 12px)*var(--p));min-width:0}}
 /* tabela na telefonie: każdy wiersz jako lista z podpisami kolumn */
 @media(max-width:600px){.page table,.page tbody,.page tr,.page td{display:block;width:auto;min-width:0}.page thead{display:none}.page tr{padding:12px 0;border-top:1px solid var(--line)}.page td{border:0;padding:4px 0}.page td::before{content:attr(data-l);display:block;font-size:14px;opacity:.7}}
 /* rdzawy pas CTA na całą szerokość okna */
+.text{display:flow-root}.obok{margin:16px 0}.obok:has(h2){margin-top:48px}.obok h2{margin-top:0}.obok .galeria.wpis{display:block;margin:0}.obok .galeria.wpis figure{display:block}.obok .galeria.wpis .duze img{width:100%;max-height:none}.obok .galeria.wpis figcaption{padding-bottom:0}
+@media(min-width:801px){.obok .galeria.wpis{float:right;width:min(42%,var(--w));margin:6px 0 24px 40px}.text>:is(.obok,.obok-dwa,.galeria.wpis,.obok-film,.ig,table){clear:both}}
+@media(max-width:800px){.obok{display:flex;flex-direction:column;gap:16px}.obok .galeria.wpis{order:2}}
+.text table.tab{width:100%;border-collapse:collapse;margin:24px 0 32px;font-size:var(--f4);line-height:1.45}.tab th,.tab td{text-align:left;vertical-align:top;padding:12px 24px 12px 0;border-top:1px solid var(--line)}.tab th{border-top:0;font-weight:600}.tab td:first-child{width:28%;font-weight:600}.tab th:last-child,.tab td:last-child{padding-right:0}
+@media(max-width:800px){.tab,.tab tbody,.tab tr,.tab td{display:block;width:auto!important}.tab thead{display:none}.tab tr{padding:14px 0;border-top:1px solid var(--line)}.tab td{border:0;padding:2px 0}.tab td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mut)}}
+.obok-dwa{margin:48px 0 0}.obok-dwa .obok{margin:0;display:flow-root}@media(min-width:801px){.obok-dwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.obok-dwa .obok .galeria.wpis{width:min(56%,var(--w));margin:6px 0 0 28px}.obok-dwa+*{margin-top:48px}}@media(max-width:800px){.obok-dwa .obok+.obok{margin-top:48px}}
 @media(min-width:1000px){
 main .wrap:has(>.glowne){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}
 main .wrap:has(>.glowne)>*{grid-column:1/-1;min-width:0}
 main .wrap:has(>.glowne)>.article:not(.body):first-child{grid-column:1}main .wrap:has(>.glowne)>.glowne{grid-column:2;margin:0;align-self:stretch;display:flex;flex-direction:column}
 main .wrap:has(>.glowne.kolaz)>.article:not(.body):first-child,main .wrap:has(>.glowne.kolaz)>.glowne{grid-column:1/-1}main .wrap>.glowne.kolaz{margin-top:28px}
-.text{display:flow-root}.obok{margin:16px 0}.obok:has(h2){margin-top:48px}.obok h2{margin-top:0}.obok .galeria.wpis{display:block;margin:0}.obok .galeria.wpis figure{display:block}.obok .galeria.wpis .duze img{width:100%;max-height:none}.obok .galeria.wpis figcaption{padding-bottom:0}
-@media(min-width:801px){.obok .galeria.wpis{float:right;width:min(42%,var(--w));margin:6px 0 24px 40px}.text>:is(.obok,.galeria.wpis,.obok-film,.ig,table){clear:both}}
-@media(max-width:800px){.obok{display:flex;flex-direction:column;gap:16px}.obok .galeria.wpis{order:2}}
 .glowne.plakat img{object-fit:contain!important;background:#f3f2ef}
 /* zdjęcie kończy się równo z lewą kolumną */
 .glowne:not(.kolaz) img{flex:1 1 0;height:0;min-height:400px;object-fit:cover}.glowne figcaption{line-height:1.4}
