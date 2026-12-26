@@ -409,7 +409,7 @@ main .wrap:has(>.glowne) :is(.wydarzenie,.metryczka){display:grid;grid-template-
 /* ===== PRZEBUDOWA (projekt 26.12.2026) ===== */
 .wrap{max-width:none;padding-inline:clamp(20px,3vw,56px)}
 /* nagłówek */
-header{border-bottom:1px solid var(--ink)}
+header{border-bottom:1px solid var(--ink);position:sticky;top:0;transition:transform .3s ease}header.schowany{transform:translateY(-101%)}main [id]{scroll-margin-top:140px}@media(prefers-reduced-motion:reduce){header{transition:none}}
 header .wrap{flex-wrap:nowrap;max-width:none}header .logo{flex:none;white-space:nowrap}
 .gora,.szukaj{display:flex;align-items:center}.gora{gap:clamp(18px,1.8vw,32px);margin-left:auto;font-size:var(--f4)}.gora a{padding:10px 0;white-space:nowrap}
 .szukaj{flex:0 1 420px;border:1px solid #8a8a8a}.szukaj:focus-within{border-color:var(--ink);outline:2px solid var(--accent);outline-offset:2px}
