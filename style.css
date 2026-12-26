@@ -422,17 +422,24 @@ header nav.dzialy a{padding:12px 0;white-space:nowrap}
 header nav.dzialy a.on{box-shadow:inset 0 -3px 0 var(--accent)}
 header nav.dzialy a:hover,.gora a:hover{text-decoration:underline;text-underline-offset:4px}
 .tylko-tel,.menu-btn,.lupa{display:none}header nav.dzialy .soc a{border:0;padding:0;display:inline-flex}
-.menu-btn{border:1px solid var(--ink);background:none;font:inherit;font-size:var(--f4);padding:8px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+/* stała wielkość w obu językach i stanach, żeby nic w nagłówku nie skakało */
+.menu-btn{border:1px solid var(--ink);background:none;width:44px;height:44px;padding:0;cursor:pointer;place-content:center;gap:5px;flex:none}.menu-btn i{display:block;width:20px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}.otwarte .menu-btn i:nth-child(2){opacity:0}.otwarte .menu-btn i:first-child{transform:translateY(7px) rotate(45deg)}.otwarte .menu-btn i:last-child{transform:translateY(-7px) rotate(-45deg)}@media(prefers-reduced-motion:reduce){.menu-btn i{transition:none}}
 .lupa{width:44px;height:44px;place-items:center}
 @media(max-width:1179px){
-.szukaj,.gora,.hdr-r .soc{display:none!important}.menu-btn{display:block}.lupa{display:grid}
+.szukaj,.gora,.hdr-r .soc{display:none!important}.menu-btn{display:grid}.lupa{display:grid}
 header .wrap{padding-top:10px;padding-bottom:10px}.hdr-r{margin-left:auto;gap:8px}header .logo{flex:none}
-header nav.dzialy{display:none;max-height:calc(100vh - 66px);overflow:auto}header.otwarte nav.dzialy{display:block}
-header nav.dzialy .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding-bottom:20px}
-header nav.dzialy a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:var(--f3);white-space:normal}
-.tylko-tel{display:grid;grid-template-columns:subgrid;grid-column:1/-1}header nav.dzialy .tylko-tel a{font-size:var(--f4);color:var(--mut)}
+/* otwarte menu leży nad stroną, więc treść się nie przesuwa; działy osobno, reszta w szarym pasie */
+header nav.dzialy{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;max-height:calc(100dvh - 65px);overflow:auto;overscroll-behavior:contain;background:#fff;border-top:0;border-bottom:1px solid var(--ink)}header.otwarte nav.dzialy{display:block}
+:root:has(header.otwarte){overflow:hidden;scrollbar-gutter:stable}header.otwarte::after{content:"";position:absolute;z-index:-1;top:100%;left:0;right:0;height:100dvh;background:rgba(17,17,17,.45)}
+header nav.dzialy .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;padding-top:6px;padding-bottom:0}
+header nav.dzialy .wrap>a{display:flex;align-items:center;min-height:46px;padding:0;border-bottom:1px solid var(--line);font-size:var(--f3);font-weight:500;white-space:normal}
+header nav.dzialy .wrap>a.on{box-shadow:none;font-weight:600}header nav.dzialy .wrap>a.on::before{content:"";width:10px;height:10px;background:var(--accent);margin-right:12px}
+.tylko-tel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;grid-column:1/-1;margin:14px calc(-1*clamp(20px,3vw,56px)) 0;padding:8px clamp(20px,3vw,56px);background:#f3f2ef}
+header nav.dzialy .tylko-tel a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;font-size:var(--f4);color:var(--ink)}
+.tylko-tel .soc{display:flex;gap:8px}.tylko-tel .soc a{justify-content:center}
 }
-@media(max-width:480px){.hdr-r .lang a{padding:9px 9px}header .wrap{gap:8px}}
+@media(max-width:700px){header nav.dzialy .wrap{grid-template-columns:minmax(0,1fr)}.tylko-tel .soc{flex-basis:100%;margin-left:-12px}}
+@media(max-width:480px){.hdr-r .lang a{padding:9px 0;min-width:44px;text-align:center}header .wrap{gap:8px}}
 /* strona główna i działy */
 main>section:first-child{border:0}main.pelna>section,main.pelna{padding:0;border:0}
 main.pelna section{padding:64px 0 72px}
@@ -465,7 +472,11 @@ main.pelna section.nowe{padding-top:22px}
 .dwie-listy>:only-child{grid-column:1/-1}.agenda .data{color:var(--mut);font-weight:400}
 main.pelna .ksiazka{padding:0;background:#f4f2ee}.ksiazka .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center;padding-top:56px;padding-bottom:56px}
 .ksiazka .fot img{object-position:left center;width:100%;height:clamp(300px,30vw,520px);object-fit:contain}.ksiazka h2{font-size:var(--f1);margin:6px 0 14px}.ksiazka .lead{margin-bottom:20px}.ksiazka .znak{color:#595959}.ksiazka h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.cta .wrap{display:block}.cta p{max-width:48em;text-wrap:pretty}.cta .btns{margin:24px 0 0}.cta .siatka{margin-top:40px}.cta .siatka .mut,.cta .siatka .znak{color:#fff}
+.cta .wrap{display:block}.cta p{max-width:48em;text-wrap:pretty}.cta .btns{margin:24px 0 0}.cta .siatka{margin-top:40px}
+/* beżowy pas z rdzawym przyciskiem (Olgierd, 26.12.2026: ceglasty „się odcina i nie pasuje”) */
+.cta{background:#f4f2ee;color:var(--ink)}.cta .btn{background:var(--accent);color:#fff}
+/* stopka: kropki i odstępy z CSS; kropka na początku wiersza jest przycięta */
+footer .dane{display:flex;flex-wrap:wrap;align-items:baseline;margin-left:-20px;clip-path:inset(0 0 0 18px)}footer .kod{white-space:nowrap}footer .dane>*{position:relative;margin-left:20px}footer .dane>*::before{content:"·";position:absolute;left:-20px;width:20px;text-align:center}footer .dane>a::before{text-decoration:none;display:inline-block}
 .dzial{padding-top:28px;padding-bottom:80px}.dzial .crumbs{margin:0 0 24px}.dzial h1{margin:0 0 12px}.dzial>.lead{margin:0 0 36px;max-width:none}
 .gr{margin:64px 0 28px;padding-top:24px;border-top:1px solid var(--line)}.gr .mut{font-weight:400;letter-spacing:0;margin-left:6px}
 .filtry{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}.filtry+.gr{margin-top:0}.filtry button{border:1px solid #8a8a8a;background:#fff;font:inherit;font-size:var(--f4);padding:9px 16px;min-height:44px;cursor:pointer;color:var(--ink)}
