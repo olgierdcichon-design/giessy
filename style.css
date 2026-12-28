@@ -41,7 +41,7 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 a.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:22px}
 .row h2{margin:0}
-.btn{display:inline-block;background:var(--accent);color:var(--paper);padding:11px 22px;border:0;font:inherit;font-size:var(--f4);cursor:pointer}
+.btn{display:inline-block;background:var(--accent);color:var(--paper);padding:11px 22px;border:0;font:inherit;font-size:var(--f4);cursor:pointer}.btn[hidden]{display:none}
 .u{border-bottom:1px solid currentColor}
 .dark{background:var(--ink);color:var(--paper)}
 .dark .btn{background:var(--paper);color:var(--ink)}
