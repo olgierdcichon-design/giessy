@@ -3,8 +3,9 @@ name: Deploy to Cyber_Folks
 # Po każdym wypchnięciu na main wgrywa zawartość repozytorium na hosting przez szyfrowane FTPS (lftp).
 # Wymaga sekretów (Settings > Secrets and variables > Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_KATALOG.
 # Bez nich zadanie się pomija, więc samo wypychanie kodu działa od razu.
-# Usuwanie: foldery pl, en i img są lustrzane (--delete), więc zdjęty tekst znika z serwera. Pliki w katalogu głównym serwera
-# (np. konfiguracja poza repozytorium) nie są usuwane.
+# Zwykle wypchnięcie wgrywa tylko pliki zmienione od ostatniego udanego wgrania (.github/zmienione.py) i usuwa zdjęte z pl, en, img.
+# Znacznik ostatniego wgrania: plik giessy-wgrany-commit w katalogu startowym konta FTP.
+# Całość (ok. 30 minut) idzie tylko po ręcznym uruchomieniu (Run workflow) albo gdy znacznik wskazuje nieznany commit.
 # lftp zamiast FTP-Deploy-Action: ta akcja kończyła się błędem "ECONNRESET (data socket)" na serwerze Cyber_Folks.
 
 on:
@@ -28,6 +29,9 @@ jobs:
       - name: Checkout
         if: env.FTP_SERVER != ''
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # historia potrzebna do ustalenia, co się zmieniło
+          filter: blob:none   # bez starych wersji plików, więc pobiera się szybko
 
       - name: Install lftp
         if: env.FTP_SERVER != ''
@@ -45,4 +49,24 @@ jobs:
           S=$(printf '%s' "$S" | tr -d '[:space:]')
           K=$(printf '%s' "$K" | tr -d '[:space:]')
           export LFTP_PASSWORD=$(printf '%s' "$P" | tr -d '\r\n')
-          lftp --env-password -u "$U" "$S" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K; mirror -R --delete --verbose pl $K/pl; mirror -R --delete --verbose en $K/en; mirror -R --delete --verbose img $K/img; bye"
+          Z="set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30"
+          T=$(mktemp -d)
+          git rev-parse HEAD > "$T/giessy-wgrany-commit"
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            lftp --env-password -u "$U" "$S" -e "$Z; get giessy-wgrany-commit -o $T/ostatni; bye" || echo "Brak znacznika."
+            # bez znacznika liczymy od c8b90dc (wgrany w całości 29.12.2026): wyśle się najwyżej za dużo, nigdy za mało
+            OSTATNI=$(cat "$T/ostatni" 2>/dev/null || echo c8b90dc1ddb670c7f01232c960957ad6db93f7fc)
+            KOD=0; python3 .github/zmienione.py "$OSTATNI" "$T" "$K" || KOD=$?
+            if [ "$KOD" = 0 ]; then
+              # use-temp-file: gotowy plik zastępuje stary dopiero po przesłaniu całości
+              { echo "$Z; set xfer:use-temp-file yes"
+                echo "mirror -R --transfer-all --verbose $T/nowe/ $K/ || exit 1"
+                cat "$T/usun"
+                echo "put $T/giessy-wgrany-commit -o giessy-wgrany-commit || exit 1"
+                echo "bye"; } > "$T/polecenia"
+              lftp --env-password -u "$U" "$S" -e "source $T/polecenia"
+              exit
+            fi
+            [ "$KOD" = 3 ] || exit "$KOD"
+          fi
+          lftp --env-password -u "$U" "$S" -e "$Z; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K && mirror -R --delete --verbose pl $K/pl && mirror -R --delete --verbose en $K/en && mirror -R --delete --verbose img $K/img && put $T/giessy-wgrany-commit -o giessy-wgrany-commit || exit 1; bye"
