@@ -21,10 +21,13 @@ $imie = pole('imie', 120);
 $email = pole('email', 160);
 $link = pole('link', 400);
 $opis = pole('opis', 1000);
+$pytania = array('historia' => 'Historia przestrzeni i pomysł', 'wyzwanie' => 'Największe wyzwanie', 'radosc' => 'Najwięcej radości');
+$odp = array();
+foreach ($pytania as $k => $n) $odp[$k] = pole($k, 2000);
 $jezyk = pole('jezyk', 2) === 'en' ? 'en' : 'pl';
 
 $linkOk = filter_var($link, FILTER_VALIDATE_URL) && preg_match('~^https?://~i', $link);
-if ($imie === '' || $opis === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$linkOk
+if ($imie === '' || $opis === '' || $odp['historia'] === '' ||!filter_var($email, FILTER_VALIDATE_EMAIL) || !$linkOk
     || empty($_POST['prawa']) || empty($_POST['zgoda'])) koniec(false, 422);
 
 // limit: 5 zgłoszeń na godzinę z jednego adresu IP
@@ -45,11 +48,12 @@ $tresc = "Nowe zgłoszenie projektu (strona " . strtoupper($jezyk) . ")\n\n"
     . "Imię i nazwisko lub pracownia: $imie\n"
     . "E-mail: $email\n"
     . "Link do zdjęć: $link\n\n"
-    . "Opis:\n$opis\n\n"
-    . "Potwierdzono: prawa do zdjęć i zgoda na publikację oraz zgoda na kontakt.\n";
+    . "Metryczka:\n$opis\n\n";
+foreach ($pytania as $k => $n) if ($odp[$k] !== '') $tresc .= "$n:\n{$odp[$k]}\n\n";
+$tresc .= "Potwierdzono: prawa do zdjęć i zgoda na publikację oraz zgoda na kontakt.\n";
 
 $zapisano = @file_put_contents(__DIR__ . '/../zgloszenia.log',
-    json_encode(array('czas' => date('c'), 'imie' => $imie, 'email' => $email, 'link' => $link, 'opis' => $opis, 'jezyk' => $jezyk),
+    json_encode(array('czas' => date('c'), 'imie' => $imie, 'email' => $email, 'link' => $link, 'opis' => $opis, 'jezyk' => $jezyk) + $odp,
         JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) !== false;
 
 $naglowki = "From: Giessy <formularz@giessy.com>\r\n"
