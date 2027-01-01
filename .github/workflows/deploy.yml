@@ -11,6 +11,8 @@ name: Deploy to Cyber_Folks
 on:
   push:
     branches: [main]
+  schedule:            # kolejka: teksty wychodzą o swojej godzinie przy wyłączonym komputerze (narzedzia/kolejka.py)
+    - cron: '4,19,34,49 5-21 * * *'   # UTC
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,21 @@ jobs:
         with:
           fetch-depth: 0      # historia potrzebna do ustalenia, co się zmieniło
           filter: blob:none   # bez starych wersji plików, więc pobiera się szybko
+
+      - name: Kolejka
+        if: env.FTP_SERVER != ''
+        run: |
+          # gałąź „kolejka” = main + jeden commit „Kolejka <czas unix> <plik>” na tekst; bierzemy ostatni, którego czas minął.
+          # Gdy main poszedł dalej, kolejka czeka na złożenie od nowa.
+          CEL=""
+          if git merge-base --is-ancestor HEAD origin/kolejka 2>/dev/null; then
+            for C in $(git rev-list --reverse HEAD..origin/kolejka); do
+              T=$(git show -s --format=%s "$C" | sed -n 's/^Kolejka \([0-9][0-9]*\) .*/\1/p')
+              if [ -n "$T" ] && [ "$T" -le "${TERAZ:-$(date +%s)}" ]; then CEL=$C; else break; fi
+            done
+          fi
+          if [ -n "$CEL" ]; then git checkout -q --detach "$CEL"; fi
+          git log -1 --format='Wgrywam: %h %s'
 
       - name: Install lftp
         if: env.FTP_SERVER != ''
@@ -56,6 +73,7 @@ jobs:
             lftp --env-password -u "$U" "$S" -e "$Z; get giessy-wgrany-commit -o $T/ostatni; bye" || echo "Brak znacznika."
             # bez znacznika liczymy od c8b90dc (wgrany w całości 29.12.2026): wyśle się najwyżej za dużo, nigdy za mało
             OSTATNI=$(cat "$T/ostatni" 2>/dev/null || echo c8b90dc1ddb670c7f01232c960957ad6db93f7fc)
+            if [ "$OSTATNI" = "$(git rev-parse HEAD)" ]; then echo "Nic nowego."; exit 0; fi
             KOD=0; python3 .github/zmienione.py "$OSTATNI" "$T" "$K" || KOD=$?
             if [ "$KOD" = 0 ]; then
               # use-temp-file: gotowy plik zastępuje stary dopiero po przesłaniu całości
