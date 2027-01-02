@@ -10,9 +10,7 @@ name: Deploy to Cyber_Folks
 
 on:
   push:
-    branches: [main]
-  schedule:            # kolejka: teksty wychodzą o swojej godzinie przy wyłączonym komputerze (narzedzia/kolejka.py)
-    - cron: '4,19,34,49 5-21 * * *'   # UTC
+    branches: [main, kolejka]   # kolejka: teksty z wyprzedzeniem (narzedzia/kolejka.py), o godzinie podaje je sam serwer
   workflow_dispatch:
 
 permissions:
@@ -32,23 +30,9 @@ jobs:
         if: env.FTP_SERVER != ''
         uses: actions/checkout@v4
         with:
+          ref: main           # także po wypchnięciu kolejki
           fetch-depth: 0      # historia potrzebna do ustalenia, co się zmieniło
           filter: blob:none   # bez starych wersji plików, więc pobiera się szybko
-
-      - name: Kolejka
-        if: env.FTP_SERVER != ''
-        run: |
-          # gałąź „kolejka” = main + jeden commit „Kolejka <czas unix> <plik>” na tekst; bierzemy ostatni, którego czas minął.
-          # Gdy main poszedł dalej, kolejka czeka na złożenie od nowa.
-          CEL=""
-          if git merge-base --is-ancestor HEAD origin/kolejka 2>/dev/null; then
-            for C in $(git rev-list --reverse HEAD..origin/kolejka); do
-              T=$(git show -s --format=%s "$C" | sed -n 's/^Kolejka \([0-9][0-9]*\) .*/\1/p')
-              if [ -n "$T" ] && [ "$T" -le "${TERAZ:-$(date +%s)}" ]; then CEL=$C; else break; fi
-            done
-          fi
-          if [ -n "$CEL" ]; then git checkout -q --detach "$CEL"; fi
-          git log -1 --format='Wgrywam: %h %s'
 
       - name: Install lftp
         if: env.FTP_SERVER != ''
@@ -88,3 +72,12 @@ jobs:
             [ "$KOD" = 3 ] || exit "$KOD"
           fi
           lftp --env-password -u "$U" "$S" -e "$Z; mirror -R --verbose -x '^\.git' -x '^README\.md$' -x '^\.gitignore$' ./ $K && mirror -R --delete --verbose pl $K/pl && mirror -R --delete --verbose en $K/en && mirror -R --delete --verbose img $K/img && put $T/giessy-wgrany-commit -o giessy-wgrany-commit || exit 1; bye"
+
+      - name: Kolejka na serwerze
+        if: env.FTP_SERVER != ''
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          K: ${{ secrets.FTP_KATALOG }}
+        run: python3 .github/kolejka-na-serwer.py https://giessy.com
