@@ -410,8 +410,8 @@ main .wrap:has(>.glowne) :is(.wydarzenie,.metryczka){display:grid;grid-template-
 main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne:not(.kolaz)){display:flow-root}
 main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne:not(.kolaz))>.article:first-child{float:left;width:calc(50% + 28px);padding-right:56px;box-sizing:border-box;margin-bottom:32px}
 main .wrap:has(>.article>:is(.metryczka,.wydarzenie))>.glowne:not(.kolaz){float:right;width:calc(50% - 28px);margin-bottom:32px}
-main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne.plakat)>.article:first-child{width:calc(50% - 28px);padding-right:0}
-main .wrap:has(>.article>:is(.metryczka,.wydarzenie))>.glowne.plakat:not(.kolaz){margin-left:56px}
+main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne.pion)>.article:first-child{width:calc(50% - 28px);padding-right:0}
+main .wrap:has(>.article>:is(.metryczka,.wydarzenie))>.glowne.pion:not(.kolaz){margin-left:56px}
 main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne:not(.kolaz))>.article.body{display:block!important;margin-top:0!important}
 main .wrap:has(>.article>:is(.metryczka,.wydarzenie)):has(>.glowne:not(.kolaz))>:not(.article,.glowne){clear:both}
 }
